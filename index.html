@@ -116,6 +116,39 @@ footer{background:#070a10}
  .player-caption{font-size:8px}
 }
 
+
+/* Precision controls: a refined, responsive media-player interface */
+.player-screen{isolation:isolate}
+.player-controls{z-index:8;padding:42px 22px 17px;transition:opacity .25s,transform .25s}
+.player-buttons{display:flex;align-items:center;gap:10px}
+.player-buttons button{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;height:34px;padding:0;border-radius:50%;font-size:16px}
+.player-buttons button#playerPlay{flex-basis:40px;height:40px;background:#eef7ff;color:#101c2a;border:0;font-size:16px}
+.player-buttons button small{position:absolute;right:-2px;bottom:0;font-size:8px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.player-volume{width:76px;accent-color:#d7efff;cursor:pointer}
+.player-settings-menu{position:absolute;right:62px;bottom:68px;display:flex;flex-direction:column;gap:3px;min-width:190px;padding:12px;background:rgba(12,19,29,.96);border:1px solid #ffffff25;border-radius:12px;box-shadow:0 12px 35px #0009;backdrop-filter:blur(20px);color:#fff}
+.player-settings-menu[hidden]{display:none}
+.player-settings-menu span{font-size:11px;color:#aebdce;padding:5px 8px 8px}
+.player-settings-menu button{border:0;border-radius:7px;background:transparent;color:#eef6ff;text-align:left;padding:8px 10px;font-size:12px;cursor:pointer}
+.player-settings-menu button:hover,.player-settings-menu button.selected{background:#ffffff19}
+.player-screen.is-fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+.player-screen:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}
+.player-screen:fullscreen #biologyYoutubePlayer{position:absolute;inset:0}
+.player-screen:fullscreen .player-controls{padding:55px 4vw 25px}
+.player-screen:fullscreen .player-topline{padding:28px 4vw}
+.player-screen:fullscreen .player-buttons button{width:40px;height:40px}
+.player-screen:fullscreen .player-buttons button#playerPlay{width:46px;height:46px}
+.player-screen:fullscreen .player-caption{font-size:13px}
+.player-screen.controls-hidden .player-controls{opacity:0;pointer-events:none;transform:translateY(8px)}
+@media(max-width:650px){
+ .player-controls{padding:27px 9px 8px}
+ .player-buttons{gap:5px}
+ .player-buttons button{flex-basis:29px;height:29px;font-size:13px}
+ .player-buttons button#playerPlay{flex-basis:34px;height:34px}
+ .player-volume{width:48px}
+ .player-caption{font-size:8px;min-width:50px}
+ .player-settings-menu{right:42px;bottom:58px}
+}
+
 </style>
 </head>
 <body>
@@ -165,14 +198,28 @@ footer{background:#070a10}
           <div class="player-controls" id="playerControls">
             <div class="player-progress-row">
               <span id="playerCurrent">0:00</span>
-              <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Buscar en el video">
+              <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Barra de progreso">
               <span id="playerDuration">0:00</span>
             </div>
             <div class="player-buttons">
-              <button type="button" id="playerPlay" aria-label="Reproducir o pausar">▶</button>
-              <button type="button" id="playerMute" aria-label="Silenciar">🔊</button>
+              <button type="button" id="playerBack" title="Retroceder 10 segundos" aria-label="Retroceder 10 segundos">↶<small>10</small></button>
+              <button type="button" id="playerPlay" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶</button>
+              <button type="button" id="playerForward" title="Adelantar 10 segundos" aria-label="Adelantar 10 segundos">↷<small>10</small></button>
+              <button type="button" id="playerMute" title="Silenciar" aria-label="Silenciar">◖</button>
+              <input type="range" id="playerVolume" min="0" max="100" value="85" aria-label="Volumen" class="player-volume">
               <span class="player-caption" id="playerCaption">Una producción educativa de ARANDU+</span>
-              <button type="button" id="playerFullscreen" aria-label="Pantalla completa">⛶</button>
+              <button type="button" id="playerSettings" title="Velocidad de reproducción" aria-label="Velocidad de reproducción">⚙</button>
+              <button type="button" id="playerPip" title="Imagen en imagen" aria-label="Imagen en imagen">▣</button>
+              <button type="button" id="playerFullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+            </div>
+            <div class="player-settings-menu" id="playerSettingsMenu" hidden>
+              <span>Velocidad de reproducción</span>
+              <button type="button" data-rate="0.75">0.75×</button>
+              <button type="button" data-rate="1">1×</button>
+              <button type="button" data-rate="1.25">1.25×</button>
+              <button type="button" data-rate="1.5">1.5×</button>
+              <button type="button" data-rate="1.75">1.75×</button>
+              <button type="button" data-rate="2">2×</button>
             </div>
           </div>
         </div>
@@ -296,15 +343,73 @@ document.getElementById('playerPlay').addEventListener('click',function(){
   const state=biologyPlayer.getPlayerState();
   if(state===YT.PlayerState.PLAYING) biologyPlayer.pauseVideo(); else biologyPlayer.playVideo();
 });
+
+document.getElementById('playerBack').addEventListener('click',function(){
+  if(biologyPlayer && biologyStarted) biologyPlayer.seekTo(Math.max(0,biologyPlayer.getCurrentTime()-10),true);
+});
+document.getElementById('playerForward').addEventListener('click',function(){
+  if(biologyPlayer && biologyStarted) biologyPlayer.seekTo(Math.min(biologyPlayer.getDuration(),biologyPlayer.getCurrentTime()+10),true);
+});
+document.getElementById('playerVolume').addEventListener('input',function(){
+  if(!biologyPlayer) return;
+  const volume=Number(this.value);
+  biologyPlayer.setVolume(volume);
+  if(volume>0 && biologyPlayer.isMuted()) biologyPlayer.unMute();
+  if(volume===0) biologyPlayer.mute();
+  document.getElementById('playerMute').textContent=volume===0?'◌':'◖';
+});
+document.getElementById('playerSettings').addEventListener('click',function(){
+  const menu=document.getElementById('playerSettingsMenu');
+  menu.hidden=!menu.hidden;
+});
+document.querySelectorAll('#playerSettingsMenu [data-rate]').forEach(button=>{
+  button.addEventListener('click',function(){
+    if(biologyPlayer && biologyPlayer.setPlaybackRate) biologyPlayer.setPlaybackRate(Number(this.dataset.rate));
+    document.querySelectorAll('#playerSettingsMenu [data-rate]').forEach(b=>b.classList.toggle('selected',b===this));
+    document.getElementById('playerSettingsMenu').hidden=true;
+  });
+});
+document.getElementById('playerPip').addEventListener('click',async function(){
+  const frame=document.querySelector('#biologyYoutubePlayer iframe');
+  try{
+    if(document.pictureInPictureElement) await document.exitPictureInPicture();
+    else if(frame && frame.requestPictureInPicture) await frame.requestPictureInPicture();
+    else document.getElementById('playerCaption').textContent='Imagen en imagen no está disponible en este navegador.';
+  }catch(e){
+    document.getElementById('playerCaption').textContent='Imagen en imagen no está disponible para este video o navegador.';
+  }
+});
+document.addEventListener('keydown',function(event){
+  if(event.target.matches('input,textarea,select')) return;
+  const screen=document.querySelector('.player-screen');
+  if(!screen || !screen.contains(document.activeElement) && !document.fullscreenElement) return;
+  if(event.code==='Space'){event.preventDefault();document.getElementById('playerPlay').click();}
+  if(event.code==='ArrowLeft' && biologyPlayer && biologyStarted) biologyPlayer.seekTo(Math.max(0,biologyPlayer.getCurrentTime()-10),true);
+  if(event.code==='ArrowRight' && biologyPlayer && biologyStarted) biologyPlayer.seekTo(Math.min(biologyPlayer.getDuration(),biologyPlayer.getCurrentTime()+10),true);
+  if(event.key.toLowerCase()==='f') document.getElementById('playerFullscreen').click();
+  if(event.key.toLowerCase()==='m') document.getElementById('playerMute').click();
+});
+const playerScreen=document.querySelector('.player-screen');
+playerScreen.addEventListener('dblclick',function(event){
+  if(event.target.closest('.player-controls,.player-start')) return;
+  document.getElementById('playerFullscreen').click();
+});
+
 document.getElementById('playerMute').addEventListener('click',function(){
   if(!biologyPlayer) return;
   if(biologyPlayer.isMuted()){biologyPlayer.unMute();this.textContent='🔊';}
   else{biologyPlayer.mute();this.textContent='🔇';}
 });
-document.getElementById('playerFullscreen').addEventListener('click',function(){
+document.getElementById('playerFullscreen').addEventListener('click',async function(){
   const screen=document.querySelector('.player-screen');
-  if(document.fullscreenElement){document.exitFullscreen();}
-  else if(screen.requestFullscreen){screen.requestFullscreen();}
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();}
+    else if(screen.requestFullscreen){await screen.requestFullscreen();}
+  }catch(e){document.getElementById('playerCaption').textContent='Pantalla completa no está disponible en este navegador.';}
+});
+document.addEventListener('fullscreenchange',function(){
+  document.getElementById('playerFullscreen').textContent=document.fullscreenElement?'⛶':'⛶';
+  document.getElementById('playerFullscreen').setAttribute('aria-label',document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa');
 });
 document.getElementById('playerSeek').addEventListener('input',function(){
   if(!biologyPlayer || !biologyStarted) return;
