@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARANDU+ | El universo del conocimiento</title>
+<style>
+:root{--red:#c91d2e;--bg:#090b10;--panel:#151922;--muted:#aab0bd;--white:#f6f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+header{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:30px;padding:0 4.5%;background:rgba(8,10,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.brand{font-size:29px;font-weight:950;letter-spacing:1px;color:#ed3345}.brand span{color:white;font-size:16px;margin-left:2px}
+nav{display:flex;gap:22px;align-items:center;flex:1}nav a{color:#d6d8df;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.header-right{display:flex;align-items:center;gap:14px}.search{background:#171c26;border:1px solid #303745;color:white;border-radius:20px;padding:9px 13px;width:180px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#c91d2e;font-weight:800}
+.hero{min-height:470px;padding:80px 6% 65px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080a0f 0%,#080a0feF 35%,#080a0f55 75%,#080a0f88),linear-gradient(0deg,var(--bg),transparent 35%),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:after{content:"";position:absolute;right:7%;top:12%;width:330px;height:330px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{color:#ff6674;font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;margin:16px 0}.hero p{font-size:17px;color:#d0d4dd;line-height:1.65;max-width:580px}.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;border-radius:5px;padding:12px 19px;font-weight:800}.red{background:var(--red);color:#fff}.ghost{background:#ffffff18;color:white;border:1px solid #ffffff35}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tag{font-size:11px;color:#dce0e8;border:1px solid #ffffff30;border-radius:20px;padding:6px 10px}
+main{padding:0 4.5% 50px}.welcome{display:flex;align-items:end;justify-content:space-between;padding:30px 0 8px}.welcome h2{margin:0;font-size:23px}.welcome p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.shelf{padding:25px 0 8px}.shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.shelf h2{font-size:21px;margin:0}.shelf-head a{color:#ff6977;text-decoration:none;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{min-width:0;cursor:pointer;transition:transform .2s}.card:hover{transform:translateY(-5px)}.cover{height:190px;border-radius:7px;overflow:hidden;position:relative;background:#202633;border:1px solid #ffffff14}.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}.cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#05070ddd)}
+.cover-label{position:absolute;z-index:1;left:11px;right:8px;bottom:11px;font-size:14px;font-weight:800;line-height:1.15}.meta{color:#9ca4b2;font-size:11px;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.featured{outline:2px solid #d52c40;outline-offset:2px}.pill{position:absolute;top:9px;left:9px;background:#c91d2e;color:white;font-size:9px;font-weight:900;letter-spacing:1px;padding:5px 7px;border-radius:3px;z-index:2}
+footer{border-top:1px solid #ffffff12;padding:28px 4.5%;color:#777f8d;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* ARANDU+ custom educational video experience */
+.biology-feature{margin:22px 0 30px;padding:25px;background:linear-gradient(135deg,#111a29 0%,#0b1019 58%,#111827 100%);border:1px solid #263448;border-radius:12px;overflow:hidden}
+.biology-feature-copy{max-width:760px;margin:0 0 20px}
+.biology-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#7fc8ff}
+.biology-feature-copy h2{font-size:clamp(25px,3vw,38px);margin:9px 0 8px;letter-spacing:-.7px}
+.biology-feature-copy p{max-width:650px;color:#b9c5d5;line-height:1.65;font-size:14px;margin:0}
+.biology-feature-meta{display:flex;gap:10px;align-items:center;margin-top:14px;color:#8fa2b9;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.arandu-player{width:100%;max-width:1100px;margin:0 auto;background:#000;border:1px solid #ffffff20;border-radius:9px;overflow:hidden;box-shadow:0 18px 55px #0008}
+.player-screen{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+#biologyYoutubePlayer{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#biologyYoutubePlayer iframe{width:100%;height:100%;border:0}
+.player-topline{position:absolute;z-index:3;top:0;left:0;right:0;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#000b,transparent);pointer-events:none}
+.player-brand{font-size:18px;font-weight:950;letter-spacing:1px;color:#fff}.player-brand span{color:#75c5ff;font-size:11px}
+.player-now{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#d8e9fa;background:#ffffff1a;padding:7px 10px;border-radius:3px}
+.player-loading{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#05080dcc;color:#cbd5e1;font-size:12px;pointer-events:none}
+.player-spinner{width:27px;height:27px;border:2px solid #ffffff35;border-top-color:#7fc8ff;border-radius:50%;animation:aranduSpin .8s linear infinite}
+@keyframes aranduSpin{to{transform:rotate(360deg)}}
+.player-start{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid #ffffff55;border-radius:40px;background:#101b2bdc;color:white;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+.player-start-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1685d4;font-size:13px}
+.player-start:hover{background:#167bc0}
+.player-controls{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:32px 18px 14px;background:linear-gradient(transparent,#000e);opacity:0;transition:opacity .2s}
+.player-screen:hover .player-controls,.player-controls:focus-within{opacity:1}
+.player-progress-row{display:flex;align-items:center;gap:10px;color:#e6edf5;font-size:10px;font-variant-numeric:tabular-nums}
+.player-progress-row input{flex:1;accent-color:#62b9f5;cursor:pointer;height:4px}
+.player-buttons{display:flex;align-items:center;gap:15px;margin-top:9px}
+.player-buttons button{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;padding:3px 5px}
+.player-buttons button:hover{color:#7fc8ff}
+.player-caption{font-size:10px;color:#c1cad6;flex:1}
+.biology-lesson-info{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:17px}
+.biology-lesson-info>div{display:flex;align-items:center;gap:12px}
+.lesson-index{font-size:12px;color:#7fc8ff;font-weight:900;border:1px solid #315474;border-radius:5px;padding:8px 10px}
+.biology-lesson-info strong{display:block;font-size:13px}.biology-lesson-info small{display:block;color:#98a5b7;font-size:11px;margin-top:4px}
+.lesson-status{font-size:10px;color:#9bb2c9;border:1px solid #ffffff20;border-radius:20px;padding:7px 10px}
+@media(max-width:650px){.biology-feature{padding:16px;margin-top:17px}.player-topline{padding:10px 12px}.player-brand{font-size:15px}.player-now{font-size:8px;padding:5px 7px}.player-controls{opacity:1;padding:20px 10px 8px}.player-buttons{gap:9px;margin-top:5px}.player-buttons button{font-size:17px}.player-caption{font-size:9px}.player-start{font-size:11px;padding:8px 12px}.player-start-icon{width:29px;height:29px}.biology-lesson-info{align-items:flex-start;flex-direction:column}.lesson-status{margin-left:44px}}
+
+@media(max-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{height:180px}nav{gap:13px}}
+@media(max-width:650px){header{height:64px;padding:0 4%;gap:12px}.brand{font-size:24px}nav{display:none}.search{width:125px}.hero{min-height:440px;padding:70px 6%}.hero:after{right:-180px}.hero p{font-size:15px}main{padding:0 4% 40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.cover{height:210px}.shelf h2{font-size:19px}.welcome{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ARANDU<span>+</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a><a href="#biologia">Biología</a><a href="#quimica">Química</a><a href="#fisica">Física</a><a href="#matematica">Matemática</a>
+  </nav>
+  <div class="header-right"><input class="search" id="search" placeholder="Buscar cursos..." aria-label="Buscar cursos"><div class="avatar">A</div></div>
+</header>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="eyebrow">APRENDÉ A TU MANERA · DESDE PARAGUAY</div>
+    <h1>El conocimiento<br>no tiene límites.</h1>
+    <p>Explorá las ciencias como nunca antes. Cursos, clases audiovisuales y series educativas organizadas en una experiencia de streaming pensada para aprender, descubrir y avanzar.</p>
+    <div class="actions"><button class="btn red" onclick="document.getElementById('biologia').scrollIntoView()">▶ Explorar contenido</button><button class="btn ghost" onclick="document.getElementById('planes').scrollIntoView()">Conocer ARANDU+</button></div>
+    <div class="hero-tags"><span class="tag">🇵🇾 Identidad paraguaya</span><span class="tag">Ciencia y conocimiento</span><span class="tag">Aprendizaje audiovisual</span></div>
+  </div>
+</section>
+<main>
+  <div class="welcome"><div><h2>Descubrí tu próxima clase</h2><p>Una biblioteca de conocimiento, organizada por disciplinas.</p></div></div>
+  <section class="shelf" id="biologia">
+    <div class="shelf-head"><h2>🧬 Biología</h2><a href="#biologia">Explorar todo →</a></div>
+
+    <section class="biology-feature" aria-labelledby="biology-feature-title">
+      <div class="biology-feature-copy">
+        <div class="biology-kicker">ARANDU+ ORIGINAL · CIENCIA</div>
+        <h2 id="biology-feature-title">El universo de la vida</h2>
+        <p>Un viaje para descubrir la ciencia que estudia a los seres vivos, su origen, su organización y todo lo que hace posible la vida.</p>
+        <div class="biology-feature-meta"><span>INTRODUCCIÓN</span><span>•</span><span>¿QUÉ ES LA BIOLOGÍA?</span></div>
+      </div>
+      <div class="arandu-player" id="biologyPlayer">
+        <div class="player-screen">
+          <div id="biologyYoutubePlayer"></div>
+          <div class="player-loading" id="playerLoading">
+            <div class="player-spinner"></div>
+            <span>Preparando la experiencia...</span>
+          </div>
+          <button class="player-start" id="playerStart" type="button" aria-label="Reproducir introducción">
+            <span class="player-start-icon">▶</span>
+            <span>Comenzar experiencia</span>
+          </button>
+          <div class="player-topline">
+            <span class="player-brand">ARANDU<span>+</span></span>
+            <span class="player-now" id="playerNow">INTRODUCCIÓN</span>
+          </div>
+          <div class="player-controls" id="playerControls">
+            <div class="player-progress-row">
+              <span id="playerCurrent">0:00</span>
+              <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Buscar en el video">
+              <span id="playerDuration">0:00</span>
+            </div>
+            <div class="player-buttons">
+              <button type="button" id="playerPlay" aria-label="Reproducir o pausar">▶</button>
+              <button type="button" id="playerMute" aria-label="Silenciar">🔊</button>
+              <span class="player-caption" id="playerCaption">Una producción educativa de ARANDU+</span>
+              <button type="button" id="playerFullscreen" aria-label="Pantalla completa">⛶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="biology-lesson-info">
+        <div><span class="lesson-index">01</span><div><strong>¿Qué es la biología?</strong><small>Conocé la ciencia que estudia la vida.</small></div></div>
+        <span class="lesson-status" id="lessonStatus">Primero: introducción</span>
+      </div>
+    </section>
+    <div class="cards">
+      <article class="card"><div class="cover featured"><span class="pill">DESTACADO</span><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=600&q=80"><span class="cover-label">La célula: unidad de la vida</span></div><div class="meta">Curso · 12 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Genética y ADN</span></div><div class="meta">Serie · 8 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Microbiología</span></div><div class="meta">Curso · 10 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Anatomía humana</span></div><div class="meta">Curso · 15 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Ecología y biodiversidad</span></div><div class="meta">Documental · 6 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Evolución biológica</span></div><div class="meta">Serie · 9 episodios</div></article>
+    </div>
+  </section>
+  <section class="shelf" id="quimica">
+    <div class="shelf-head"><h2>⚗️ Química</h2><a href="#quimica">Explorar todo →</a></div>
+    <div class="cards">
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Química desde cero</span></div><div class="meta">Curso · 14 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"><span class="cover-label">El mundo de los átomos</span></div><div class="meta">Serie · 7 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1581093458791-9d42e3c7e6e5?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Química orgánica</span></div><div class="meta">Curso · 11 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Reacciones químicas</span></div><div class="meta">Curso · 8 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Bioquímica</span></div><div class="meta">Serie · 10 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Laboratorio químico</span></div><div class="meta">Documental · 5 episodios</div></article>
+    </div>
+  </section>
+  <section class="shelf" id="fisica">
+    <div class="shelf-head"><h2>⚛️ Física</h2><a href="#fisica">Explorar todo →</a></div>
+    <div class="cards">
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80"><span class="cover-label">El universo y sus leyes</span></div><div class="meta">Documental · 8 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Electricidad y magnetismo</span></div><div class="meta">Curso · 12 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Mecánica clásica</span></div><div class="meta">Curso · 10 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Astrofísica</span></div><div class="meta">Serie · 9 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Energía nuclear</span></div><div class="meta">Documental · 6 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Termodinámica</span></div><div class="meta">Curso · 7 episodios</div></article>
+    </div>
+  </section>
+  <section class="shelf" id="matematica">
+    <div class="shelf-head"><h2>∑ Matemática</h2><a href="#matematica">Explorar todo →</a></div>
+    <div class="cards">
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Matemática desde cero</span></div><div class="meta">Curso · 16 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Álgebra</span></div><div class="meta">Curso · 10 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Cálculo diferencial</span></div><div class="meta">Curso · 12 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Geometría</span></div><div class="meta">Serie · 8 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1555948528-3e9c5e8a5c16?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Estadística y datos</span></div><div class="meta">Curso · 9 episodios</div></article>
+      <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1509869175650-a1d97972541a?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Probabilidad</span></div><div class="meta">Curso · 7 episodios</div></article>
+    </div>
+  </section>
+  <section class="shelf" id="planes">
+    <div class="shelf-head"><h2>Aprender es una experiencia continua</h2></div>
+    <p style="color:#aab0bd;max-width:700px;line-height:1.7">ARANDU+ reúne cursos, documentales, clases y rutas de aprendizaje en una sola biblioteca digital. Una propuesta creada en Paraguay, abierta al conocimiento del mundo.</p>
+  </section>
+</main>
+<footer><span>© 2026 ARANDU+ · Plataforma educativa conceptual paraguaya</span><span>Aprendé · Descubrí · Compartí</span></footer>
+<script>
+/* The intro plays first; when it ends, the biology lesson starts automatically. */
+const INTRO_VIDEO_ID = 'smqaCTAbY_U';
+const BIOLOGY_VIDEO_ID = 'sUPaZbtHQJ0';
+let biologyPlayer = null;
+let biologyStarted = false;
+let biologyIsMainLesson = false;
+let progressTimer = null;
+
+function formatPlayerTime(seconds){
+  if(!Number.isFinite(seconds) || seconds < 0) seconds = 0;
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return mins + ':' + String(secs).padStart(2,'0');
+}
+function setPlayerLoading(show){
+  const el = document.getElementById('playerLoading');
+  if(el) el.style.display = show ? 'flex' : 'none';
+}
+function setPlayerLesson(isMain){
+  biologyIsMainLesson = isMain;
+  document.getElementById('playerNow').textContent = isMain ? '¿QUÉ ES LA BIOLOGÍA?' : 'INTRODUCCIÓN';
+  document.getElementById('playerCaption').textContent = isMain ? 'Lección 01 · ¿Qué es la biología?' : 'Una producción educativa de ARANDU+';
+  document.getElementById('lessonStatus').textContent = isMain ? 'Reproduciendo: lección 01' : 'Primero: introducción';
+}
+function onYouTubeIframeAPIReady(){
+  biologyPlayer = new YT.Player('biologyYoutubePlayer',{
+    videoId: INTRO_VIDEO_ID,
+    playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},
+    events:{
+      onReady:function(){setPlayerLoading(false);},
+      onStateChange:function(event){
+        if(event.data === YT.PlayerState.ENDED && !biologyIsMainLesson){
+          setPlayerLesson(true);
+          setPlayerLoading(true);
+          biologyPlayer.loadVideoById({videoId:BIOLOGY_VIDEO_ID});
+        }
+        if(event.data === YT.PlayerState.PLAYING){
+          setPlayerLoading(false);
+          document.getElementById('playerStart').style.display='none';
+          document.getElementById('playerPlay').textContent='Ⅱ';
+        }
+        if(event.data === YT.PlayerState.PAUSED){
+          document.getElementById('playerPlay').textContent='▶';
+        }
+        if(event.data === YT.PlayerState.BUFFERING){setPlayerLoading(true);}
+        if(event.data === YT.PlayerState.CUED){setPlayerLoading(false);}
+      },
+      onError:function(){setPlayerLoading(false);document.getElementById('playerCaption').textContent='No se pudo cargar el video. Intentá nuevamente.';}
+    }
+  });
+}
+document.getElementById('playerStart').addEventListener('click',function(){
+  if(!biologyPlayer || !biologyPlayer.playVideo) return;
+  biologyStarted=true;
+  setPlayerLoading(true);
+  biologyPlayer.playVideo();
+});
+document.getElementById('playerPlay').addEventListener('click',function(){
+  if(!biologyPlayer || !biologyStarted) return;
+  const state=biologyPlayer.getPlayerState();
+  if(state===YT.PlayerState.PLAYING) biologyPlayer.pauseVideo(); else biologyPlayer.playVideo();
+});
+document.getElementById('playerMute').addEventListener('click',function(){
+  if(!biologyPlayer) return;
+  if(biologyPlayer.isMuted()){biologyPlayer.unMute();this.textContent='🔊';}
+  else{biologyPlayer.mute();this.textContent='🔇';}
+});
+document.getElementById('playerFullscreen').addEventListener('click',function(){
+  const screen=document.querySelector('.player-screen');
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(screen.requestFullscreen){screen.requestFullscreen();}
+});
+document.getElementById('playerSeek').addEventListener('input',function(){
+  if(!biologyPlayer || !biologyStarted) return;
+  const duration=biologyPlayer.getDuration();
+  if(duration>0) biologyPlayer.seekTo((Number(this.value)/1000)*duration,true);
+});
+progressTimer=setInterval(function(){
+  if(!biologyPlayer || !biologyStarted || !biologyPlayer.getDuration) return;
+  const duration=biologyPlayer.getDuration();
+  const current=biologyPlayer.getCurrentTime();
+  if(duration>0){
+    const seek=document.getElementById('playerSeek');
+    if(document.activeElement!==seek) seek.value=Math.round((current/duration)*1000);
+    document.getElementById('playerCurrent').textContent=formatPlayerTime(current);
+    document.getElementById('playerDuration').textContent=formatPlayerTime(duration);
+  }
+},500);
+const youtubeApi=document.createElement('script');
+youtubeApi.src='https://www.youtube.com/iframe_api';
+document.head.appendChild(youtubeApi);
+
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+ const q=search.value.toLocaleLowerCase('es');
+ document.querySelectorAll('.card').forEach(card=>{
+   card.style.display=card.innerText.toLocaleLowerCase('es').includes(q)?'':'none';
+ });
+});
+</script>
+</body>
+</html>
