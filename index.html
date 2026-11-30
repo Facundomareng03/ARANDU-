@@ -61,6 +61,61 @@ footer{border-top:1px solid #ffffff12;padding:28px 4.5%;color:#777f8d;font-size:
 
 @media(max-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cover{height:180px}nav{gap:13px}}
 @media(max-width:650px){header{height:64px;padding:0 4%;gap:12px}.brand{font-size:24px}nav{display:none}.search{width:125px}.hero{min-height:440px;padding:70px 6%}.hero:after{right:-180px}.hero p{font-size:15px}main{padding:0 4% 40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.cover{height:210px}.shelf h2{font-size:19px}.welcome{display:block}}
+
+/* ARANDU+ premium glass player + persistent discipline navigation */
+:root{--blue:#8fd3ff;--blue2:#4ba8ed;--ink:#070b12;--glass:rgba(13,19,29,.78)}
+header{height:78px;background:rgba(5,9,15,.82);border-bottom:1px solid #ffffff14;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.brand{letter-spacing:1.8px}
+nav a{padding:10px 2px;position:relative;transition:color .2s}
+nav a:hover,nav a.active{color:#fff}
+nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--blue)}
+.header-right .search{background:#ffffff0c;border:1px solid #ffffff1c;border-radius:999px}
+.hero{background-image:linear-gradient(90deg,#060910 0%,#060910eF 35%,#06091055 75%,#06091088),linear-gradient(0deg,var(--bg),transparent 35%),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=2000&q=85')}
+.shelf{scroll-margin-top:100px}
+.biology-feature{padding:clamp(18px,3vw,34px);border:1px solid #ffffff16;border-radius:20px;background:radial-gradient(ellipse at 85% 0%,#1c477044,transparent 40%),linear-gradient(145deg,#111b2a,#080d15 70%);box-shadow:0 22px 70px #0007}
+.biology-feature-copy{margin-bottom:23px}
+.biology-kicker{color:#9bdcff;letter-spacing:3px}
+.biology-feature-copy h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1.5px}
+.arandu-player{max-width:1180px;border:1px solid #ffffff25;border-radius:18px;box-shadow:0 28px 90px #000a,0 0 0 1px #ffffff08;overflow:hidden;background:#020408}
+.player-screen{aspect-ratio:16/9;background:radial-gradient(ellipse at center,#152234,#020408 70%)}
+.player-topline{padding:20px 23px;background:linear-gradient(#03070cbb,transparent)}
+.player-brand{font-size:17px;letter-spacing:2px}
+.player-brand span{color:#a5ddff}
+.player-now{border:1px solid #ffffff22;background:#0a1523aa;backdrop-filter:blur(14px);border-radius:999px;padding:8px 13px}
+.player-start{border:1px solid #ffffff40;border-radius:999px;padding:11px 20px;background:linear-gradient(180deg,#f8fbff,#c9d7e6);color:#111927;box-shadow:0 8px 35px #0008;font-size:13px}
+.player-start-icon{background:#182a40;color:white;width:38px;height:38px}
+.player-controls{padding:45px 22px 17px;background:linear-gradient(transparent,#03070cf2);opacity:1}
+.player-progress-row{font-size:11px;color:#eaf4ff}
+.player-progress-row input{accent-color:#d7efff}
+.player-buttons{gap:17px}
+.player-buttons button{width:34px;height:34px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff1c;font-size:15px}
+.player-buttons button:hover{background:#ffffff25;color:white}
+.player-caption{font-size:11px;letter-spacing:.2px}
+.biology-lesson-info{padding:3px 2px 0}
+.lesson-index{border-radius:9px;background:#8fd3ff12;border-color:#8fd3ff44;color:#b9e5ff}
+.lesson-status{border-radius:999px;background:#ffffff08}
+.section-empty{margin:18px 0 4px;padding:24px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(135deg,#111925,#0a0e15);color:#b6c3d2}
+.section-empty strong{display:block;color:#f5f8fc;font-size:15px;margin-bottom:6px}
+.section-empty p{font-size:12px;line-height:1.6;margin:0;max-width:620px}
+footer{background:#070a10}
+@media(max-width:800px){
+ header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 4%;gap:8px}
+ nav{display:flex;order:3;flex-basis:100%;overflow-x:auto;gap:22px;padding:4px 1px 7px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;font-size:12px}
+ .header-right{margin-left:auto}
+ .search{width:125px}
+}
+@media(max-width:650px){
+ .biology-feature{border-radius:15px}
+ .arandu-player{border-radius:13px}
+ .player-topline{padding:10px 12px}
+ .player-controls{padding:27px 10px 8px}
+ .player-buttons{gap:7px}
+ .player-buttons button{width:29px;height:29px;font-size:13px}
+ .player-caption{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -138,6 +193,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 4.5%;color:#777f8d;font-size:
   </section>
   <section class="shelf" id="quimica">
     <div class="shelf-head"><h2>⚗️ Química</h2><a href="#quimica">Explorar todo →</a></div>
+    <div class="section-empty"><strong>Explorá la materia y sus transformaciones</strong><p>Próximamente: clases, experimentos y recorridos audiovisuales para descubrir cómo está formado el mundo.</p></div>
     <div class="cards">
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Química desde cero</span></div><div class="meta">Curso · 14 episodios</div></article>
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"><span class="cover-label">El mundo de los átomos</span></div><div class="meta">Serie · 7 episodios</div></article>
@@ -149,6 +205,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 4.5%;color:#777f8d;font-size:
   </section>
   <section class="shelf" id="fisica">
     <div class="shelf-head"><h2>⚛️ Física</h2><a href="#fisica">Explorar todo →</a></div>
+    <div class="section-empty"><strong>Descubrí las leyes del universo</strong><p>Próximamente: experiencias y lecciones para comprender la energía, el movimiento, el espacio y el tiempo.</p></div>
     <div class="cards">
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80"><span class="cover-label">El universo y sus leyes</span></div><div class="meta">Documental · 8 episodios</div></article>
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Electricidad y magnetismo</span></div><div class="meta">Curso · 12 episodios</div></article>
@@ -160,6 +217,7 @@ footer{border-top:1px solid #ffffff12;padding:28px 4.5%;color:#777f8d;font-size:
   </section>
   <section class="shelf" id="matematica">
     <div class="shelf-head"><h2>∑ Matemática</h2><a href="#matematica">Explorar todo →</a></div>
+    <div class="section-empty"><strong>Encontrá patrones en todas partes</strong><p>Próximamente: cursos y recorridos para desarrollar el pensamiento lógico y resolver problemas.</p></div>
     <div class="cards">
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Matemática desde cero</span></div><div class="meta">Curso · 16 episodios</div></article>
       <article class="card"><div class="cover"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80"><span class="cover-label">Álgebra</span></div><div class="meta">Curso · 10 episodios</div></article>
@@ -223,7 +281,7 @@ function onYouTubeIframeAPIReady(){
         if(event.data === YT.PlayerState.BUFFERING){setPlayerLoading(true);}
         if(event.data === YT.PlayerState.CUED){setPlayerLoading(false);}
       },
-      onError:function(){setPlayerLoading(false);document.getElementById('playerCaption').textContent='No se pudo cargar el video. Intentá nuevamente.';}
+      onError:function(){setPlayerLoading(false);document.getElementById('playerCaption').textContent='No se pudo iniciar esta reproducción. Intentá nuevamente.';}
     }
   });
 }
@@ -275,6 +333,27 @@ search.addEventListener('input',()=>{
    card.style.display=card.innerText.toLocaleLowerCase('es').includes(q)?'':'none';
  });
 });
+
+// Keep every discipline reachable and indicate the section currently in view.
+(function(){
+ const links=[...document.querySelectorAll('header nav a')];
+ const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+    }
+   });
+  },{rootMargin:'-25% 0px -60% 0px'});
+  sections.forEach(section=>observer.observe(section));
+ }
+ links.forEach(link=>link.addEventListener('click',()=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+})();
+
 </script>
 </body>
 </html>
